@@ -1,119 +1,116 @@
-﻿using ShoppingList.Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
 using System.Data.Entity;
 using System.Linq;
 using System.Net;
+using System.Web;
 using System.Web.Mvc;
+using ShoppingList.Models;
 
 namespace ShoppingList.Controllers
 {
-    public class ShoppingListItemController : Controller
+    public class ShoppingListModelController : Controller
     {
         private ApplicationDbContext db = new ApplicationDbContext();
 
-        // GET: ShoppingListItemModel
+        // GET: ShoppingListModel
         public ActionResult Index()
         {
-            return View(db.ShoppingListItems.ToList());
+            return View(db.ShoppingListModels.ToList());
         }
 
-        // GET: ShoppingListItemModel/Details/5
+        // GET: ShoppingListModel/Details/5
         public ActionResult Details(int? id)
         {
             if (id == null)
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-            ShoppingListItem shoppingListItemModel = db.ShoppingListItems.Find(id);
-            if (shoppingListItemModel == null)
+            ShoppingListModel shoppingListModel = db.ShoppingListModels.Find(id);
+            if (shoppingListModel == null)
             {
                 return HttpNotFound();
             }
-            return View(shoppingListItemModel);
+            return View(shoppingListModel);
         }
 
-        // GET: ShoppingListItemModel/Create
+        // GET: ShoppingListModel/Create
         public ActionResult Create()
         {
             return View();
         }
 
-
-
-        // POST: ShoppingListItemModel/Create
+        // POST: ShoppingListModel/Create
         // To protect from overposting attacks, please enable the specific properties you want to bind to, for 
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Route("/ShoppingList/details/{id:int}/CreateItem")]
-        public ActionResult Create(
-            [Bind(Include = "Content,Priority,Note,IsChecked,CreatedUtc,ModifiedUtc")]
-                ShoppingListItem shoppingListItemModel, 
-            int id)
+        public ActionResult Create([Bind(Include = "ShoppingListModelId,UserId,Name,Color,CreatedUtc,ModifiedUtc")] ShoppingListModel shoppingListModel)
         {
             if (ModelState.IsValid)
             {
-                shoppingListItemModel.ShoppingListId = id;
-                db.ShoppingListItems.Add(shoppingListItemModel);
+                db.ShoppingListModels.Add(shoppingListModel);
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
 
-            return View(shoppingListItemModel);
+            return View(shoppingListModel);
         }
 
-        // GET: ShoppingListItemModel/Edit/5
+        // GET: ShoppingListModel/Edit/5
         public ActionResult Edit(int? id)
         {
             if (id == null)
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-            ShoppingListItem shoppingListItemModel = db.ShoppingListItems.Find(id);
-            if (shoppingListItemModel == null)
+            ShoppingListModel shoppingListModel = db.ShoppingListModels.Find(id);
+            if (shoppingListModel == null)
             {
                 return HttpNotFound();
             }
-            return View(shoppingListItemModel);
+            return View(shoppingListModel);
         }
 
-        // POST: ShoppingListItemModel/Edit/5
+        // POST: ShoppingListModel/Edit/5
         // To protect from overposting attacks, please enable the specific properties you want to bind to, for 
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit([Bind(Include = "ShoppingListItemModelId,ShoppingListId,Content,Priority,Note,IsChecked,CreatedUtc,ModifiedUtc")] ShoppingListItem shoppingListItemModel)
+        public ActionResult Edit([Bind(Include = "ShoppingListModelId,UserId,Name,Color,CreatedUtc,ModifiedUtc")] ShoppingListModel shoppingListModel)
         {
             if (ModelState.IsValid)
             {
-                db.Entry(shoppingListItemModel).State = EntityState.Modified;
+                db.Entry(shoppingListModel).State = EntityState.Modified;
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            return View(shoppingListItemModel);
+            return View(shoppingListModel);
         }
 
-        // GET: ShoppingListItemModel/Delete/5
+        // GET: ShoppingListModel/Delete/5
         public ActionResult Delete(int? id)
         {
             if (id == null)
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-            ShoppingListItem shoppingListItemModel = db.ShoppingListItems.Find(id);
-            if (shoppingListItemModel == null)
+            ShoppingListModel shoppingListModel = db.ShoppingListModels.Find(id);
+            if (shoppingListModel == null)
             {
                 return HttpNotFound();
             }
-            return View(shoppingListItemModel);
+            return View(shoppingListModel);
         }
 
-        // POST: ShoppingListItemModel/Delete/5
+        // POST: ShoppingListModel/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
         {
-            ShoppingListItem shoppingListItemModel = db.ShoppingListItems.Find(id);
-            db.ShoppingListItems.Remove(shoppingListItemModel);
+            ShoppingListModel shoppingListModel = db.ShoppingListModels.Find(id);
+            db.ShoppingListModels.Remove(shoppingListModel);
             db.SaveChanges();
             return RedirectToAction("Index");
         }

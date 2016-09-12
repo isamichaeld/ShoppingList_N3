@@ -1,9 +1,10 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ShoppingList.Models
 {
-    public class ShoppingListItem
+    public class ShoppingListItemModel
     {
         [Key]
         public int ShoppingListItemModelId { get; set; }
@@ -14,8 +15,16 @@ namespace ShoppingList.Models
         [MaxLength(8000)]
         public string Content { get; set; }
 
-        public Priority Priority { get; set; }
-        
+        public enum Priority
+        {
+            [Display(Name = "It Can Wait.")]
+            ItCanWait = 0,
+            [Display(Name = "Need It Soon")]
+            NeedItSoon = 1,
+            [Display(Name = "Get It Now!")]
+            GetItNow = 2
+        }
+
         [MaxLength(8000)]
         public string Note { get; set; }
 
@@ -31,7 +40,7 @@ namespace ShoppingList.Models
             return $"[{ShoppingListItemModelId}]";
         }
         
-        public virtual ShoppingList ShoppingListModel { get; set; }
+        public virtual ShoppingListModel ShoppingListModel { get; set; }
 
     }
 }

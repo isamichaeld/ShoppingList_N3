@@ -1,9 +1,8 @@
-﻿using Microsoft.AspNet.Identity;
-using Microsoft.AspNet.Identity.EntityFramework;
-using System.Data.Entity;
-using System.Data.Entity.ModelConfiguration.Conventions;
+﻿using System.Data.Entity;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using Microsoft.AspNet.Identity;
+using Microsoft.AspNet.Identity.EntityFramework;
 
 namespace ShoppingList.Models
 {
@@ -31,15 +30,8 @@ namespace ShoppingList.Models
             return new ApplicationDbContext();
         }
 
-        public DbSet<ShoppingList> ShoppingLists { get; set; }
+        public System.Data.Entity.DbSet<ShoppingList.Models.ShoppingListModel> ShoppingListModels { get; set; }
 
-        public DbSet<ShoppingListItem> ShoppingListItems { get; set; }
-
-        protected override void OnModelCreating(DbModelBuilder modelBuilder)
-        {
-            base.OnModelCreating(modelBuilder);
-            modelBuilder.Conventions.Remove<PluralizingTableNameConvention>();
-        }
-
+        public System.Data.Entity.DbSet<ShoppingList.Models.ShoppingListItemModel> ShoppingListItemModels { get; set; }
     }
 }
