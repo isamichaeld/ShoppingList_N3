@@ -1,26 +1,22 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ShoppingList.Models
 {
     public class ShoppingListItem
     {
         [Key]
-        public int ShoppingListItemId { get; set; }
-
-        [ForeignKey("ShoppingList")]
+        public int ShoppingListItemModelId { get; set; }
+        
         public int ShoppingListId { get; set; }
 
         [Required]
-        [MinLength(2)]
-        [MaxLength(25)]
+        [MaxLength(8000)]
         public string Content { get; set; }
 
         public Priority Priority { get; set; }
         
-        [MinLength(2)]
-        [MaxLength(25)]
+        [MaxLength(8000)]
         public string Note { get; set; }
 
         public bool IsChecked { get; set; }
@@ -32,10 +28,10 @@ namespace ShoppingList.Models
 
         public override string ToString()
         {
-            return $"[{ShoppingListItemId}]";
+            return $"[{ShoppingListItemModelId}]";
         }
         
-        public virtual ShoppingList ShoppingList { get; set; }
+        public virtual ShoppingList ShoppingListModel { get; set; }
 
     }
 }

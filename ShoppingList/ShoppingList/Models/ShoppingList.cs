@@ -7,13 +7,11 @@ namespace ShoppingList.Models
     public class ShoppingList
     {
         [Key]
-        public int ShoppingListId { get; set; }
+        public int ShoppingListModelId { get; set; }
 
-        public int? UserId { get; set; }
+        public int UserId { get; set; }
 
         [Required]
-        [MinLength(2)]
-        [MaxLength(25)]
         public string Name { get; set; }
 
         public string Color { get; set; }
@@ -25,9 +23,9 @@ namespace ShoppingList.Models
 
         public override string ToString()
         {
-            return $"[{ShoppingListId}] {Name}";
+            return $"[{ShoppingListModelId}] {Name}";
         }
 
-        public virtual ICollection<ShoppingListItem> ShoppingListItems { get; set; }
+        public virtual ICollection<ShoppingListItem> ShoppingListItemModels { get; set; }
     }
 }
