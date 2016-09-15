@@ -1,9 +1,8 @@
 ﻿@model ShoppingList.Models.ShoppingListItem
 
 
-@using (Html.BeginForm())
+@using (Html.BeginForm()) 
 {
-
     @Html.AntiForgeryToken()
     
     <div class="form-horizontal">
@@ -71,8 +70,7 @@
 }
 
 <div>
-    
-    @Html.ActionLink("Back to List", "ViewIndex", new {id = ViewBag.ShoppingListId})
+    @Html.ActionLink("Back to List", "Index")
 </div>
 
 @section Scripts {

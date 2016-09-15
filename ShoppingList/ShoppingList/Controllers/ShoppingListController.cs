@@ -37,9 +37,9 @@ namespace ShoppingList.Controllers
             return View(shoppingListModel);
         }
 
-        //adding ViewItem to ShoppingListController
+        //adding ViewIndex to ShoppingListController
 
-        public ActionResult ViewItem(int? id)
+        public ActionResult ViewIndex(int? id)
         {
 
             if (id == null)
@@ -55,17 +55,13 @@ namespace ShoppingList.Controllers
             ////shopping lists with a specific ID as found above - display shopping list items from that list.
             //return View(shoppingListIndex.ShoppingListItems);
 
-            ViewBag.ShoppingListId = id;
-            ViewBag.ShoppingListColor = db.ShoppingLists.Find(id).Color; 
             return View(db.ShoppingListItems.Where(s => s.ShoppingListId == id));
-
         }
 
 
         // GET: ShoppingListItem/Create
         public ActionResult CreateItem(int? id)
         {
-            ViewBag.ShoppingListId = id;
             return View();
         }
 
@@ -83,7 +79,7 @@ namespace ShoppingList.Controllers
                 shoppingListItem.ShoppingListId = id;
                 db.ShoppingListItems.Add(shoppingListItem);
                 db.SaveChanges();
-                return RedirectToAction("ViewItem", new {id});
+                return RedirectToAction("ViewIndex", new {id});
             }
             //trying to return to view of shopping list items on a particular list
             return View();
