@@ -14,10 +14,15 @@
         <th>
             @Html.DisplayNameFor(model => model.ShoppingListId)
         </th>
+<<<<<<< HEAD
+=======
         End Commenting out ShoppingListID-->
+
         <th>
             @Html.DisplayNameFor(model => model.IsChecked)
         </th>
+
+        
         <th>
             @Html.DisplayNameFor(model => model.Content)
         </th>
@@ -79,13 +84,12 @@
             @Html.ActionLink("Details", "Details", new { id=item.ShoppingListItemId })
             End Commenting out the Edit and Details Buttons-->
             <td>
-                
-                @Html.ActionLink("Delete", "Delete", "ShoppingListItem", new { id = item.ShoppingListItemId }, new {@class="btn btn-default"})
-                
+
+                @Html.ActionLink("Delete", "Delete", "ShoppingListItem", new { id = item.ShoppingListItemId }, null)
+
             </td>
         </tr>
     }
-   
 </table>
 
 @section scripts {
@@ -119,3 +123,4 @@
 
     </script>
 }
+
